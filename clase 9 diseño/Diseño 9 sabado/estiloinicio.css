@@ -1,0 +1,151 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.layoutprincipal{
+    display: grid;
+    /*son 3 columnas, la primera 200px, la segunda es flexible y corresponde a main y la tercera tiene 250px */
+    grid-template-columns: 200px 1fr 250px;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    gap: 20px;
+    padding: 30px;
+}
+
+.contenedortitulo{
+    grid-column: 1/-1;
+    grid-row: 1;
+    background: black;
+    color: white;
+    padding: 10px;
+
+    border-radius: 25px;
+    text-align: center;
+}
+
+/*vamos a configurar el menu de navegacion izquierdo*/
+.sidebar{
+    grid-column: 1;
+    grid-row: 2;
+    border-right: 1px solid #ddd;
+    padding: 8px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 20px;
+    height: fit-content;        
+}
+
+.sidebar ul{
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav ul li a:hover,
+.right-panel ul li a:hover{
+    color: blueviolet;
+    padding-left: 5px;
+}
+
+.sidebar nav ul li a:visited,
+.right-panel ul li a:visited{
+    color: rgb(228, 63, 3);    
+}
+
+.contenido{
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 10px;
+}
+
+.gridcontainer{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.mifoto{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.right-panel{
+    grid-column: 3;
+    grid-row: 2;
+    background: #f4de8f;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.right-panel ul{
+    list-style: none;
+    padding: 0;
+}
+
+.footer{
+    grid-column: 1/-1;
+    grid-row: 3;
+    text-align: center;
+    padding: 15px;
+    color: azure;
+    background-color: black;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+/* --- DISEÑO RESPONSIVO (Celulares) --- */
+@media (max-width: 600px) {
+    .layoutprincipal {
+        /* Pasa todo a una sola columna vertical en pantallas pequeñas */
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto;
+        padding: 15px;
+    }
+
+
+    /* Reubica cada elemento en su propia fila secuencial */
+    .contenedortitulo { 
+        grid-column: 1; 
+        grid-row: 1;
+    }
+    
+    .sidebar { 
+        grid-column: 1; 
+        grid-row: 2; 
+        border-right: none; 
+        border-bottom: 1px solid #ddd; 
+        position: static; 
+    }
+    
+    .contenido { 
+        grid-column: 1; 
+        grid-row: 3; 
+    }
+    
+    .right-panel { 
+        grid-column: 1; 
+        grid-row: 4; 
+    }
+
+
+    .footer { 
+        text-align: center;
+        grid-column: 1; 
+        grid-row: 5; 
+    }
+
+
+    /* Las ciudades cambian de 3 columnas a 1 sola columna en celulares */
+    .gridcontainer {
+        grid-template-columns: 1fr;
+    }
+}

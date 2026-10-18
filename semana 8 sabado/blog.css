@@ -1,0 +1,117 @@
+
+
+*{
+  box-sizing: border-box;
+}
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .grid-container {
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "sidebar contenido"
+      "footer footer";
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    gap: 10px;
+  }
+  
+  .header {
+    grid-area: header;
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .sidebar {
+    grid-area: sidebar;
+    background-color: #f2f2f2;
+    padding: 20px;
+  }
+  
+  .sidebar a:hover {
+    color: green;
+  }
+  
+  .contenido {
+    grid-area: contenido;
+    padding: 20px;
+    background-color: lightblue;
+  }
+
+  #formainicio{
+    background-color: yellowgreen;
+    font-size: 40px;
+  }
+  
+  article {
+    background-color: #eaeaea;
+    margin-bottom: 15px;
+    padding: 15px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  }
+  
+  article:nth-child(odd) {
+    background-color: #d0e8ff;
+  }
+  
+  .footer {
+    grid-area: footer;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-areas:
+    "header header"
+    "sidebar content"
+    "footer footer";
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+    }
+  
+  .item1 { 
+    border: 1px solid yellow;
+    grid-area: header; }
+  .item2 { 
+    border: 1px solid rgb(255, 68, 0);
+    grid-area: sidebar; }
+  .item3 { 
+    border: 1px solid rgb(96, 13, 131);
+    grid-area: content; }
+  .item4 { 
+    border: 1px solid rgb(27, 210, 73);
+    grid-area: footer; }
+
+
+  @media (max-width: 768px) {
+    .grid-container {
+      grid-template-areas:
+        "header"
+        "contenido"
+        "footer";
+      grid-template-columns: 1fr;
+    }
+  
+    .sidebar {
+      display: none;
+    }
+  
+    .footer {
+      text-align: center;
+    }
+  }
+  

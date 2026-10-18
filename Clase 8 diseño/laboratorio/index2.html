@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRID</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        .grid{
+            display: grid;
+            gap: 10px;
+
+            grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer"
+            ;
+
+            grid-template-columns: 1fr 3fr;
+        }
+
+        .item1{
+            grid-area: header;
+        }
+        .item2{
+            grid-area: sidebar;
+        }
+        .item3{
+            grid-area: content;
+        }
+        .item4{
+            grid-area: footer;
+        }
+        
+        .grid div{
+            border: 2px solid blue;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /*Tablet  desde 769 px hasta 991 px*/
+
+        @media (max-width: 991px){
+            .grid{
+             grid-template-areas:
+            "header"
+            "sidebar"
+            "content"
+            "footer"
+            ;
+
+            grid-template-columns: 1fr 3fr;    
+            }
+        }
+
+
+        @media (max-width: 767px){
+            .grid{
+             grid-template-areas:
+            "header"
+            "content"
+            "sidebar"
+            "footer"
+            ;
+
+            grid-template-columns: 1fr 3fr;    
+            }
+            .grid div{
+                border: 2px solid red;
+            }
+
+            .description{
+                display: flex;
+                flex-direction: column;
+                background-color: lightcyan;
+            }
+        }
+
+        .entrada{
+            text-align: left;
+        }
+
+        .btn_div {
+            background-color: rgb(196, 196, 196);
+            padding: 10px 20px;
+            width: 160px;
+            margin-top: 20px;
+            border: 1px solid lightslategray;
+            border-radius: 5%;
+        }
+
+        .btn_div:hover {
+            background-color: black;
+            color: white;
+        }
+
+
+        li{
+            list-style: none;
+        }
+
+        li:nth-child(odd){
+            background-color: rgb(250, 0, 0);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid">
+        <div class="item1">BLOG de Sebastian</div>
+        <div class="item2">Sidebar
+            <li class="btn_div">Inicio</li>
+            <li class="btn_div">Vision</li>
+            <li class="btn_div">Contacto</li>
+        </div>
+        <div class="item3">Contenido
+
+            <div class="description">
+                <img src="image.png" alt="Luis M">
+                <article>
+                    <h3 class="entrada">5 consejos para organizar mejor tu tiempo y ser más productivo:</h3>
+                    <p class="entrada">¿Alguna vez has sentido que el día no te alcanza para nada? Todos hemos estado ahí. La clave no es hacer más cosas, sino hacer las cosas correctas en el momento adecuado. Desde usar una agenda sencilla hasta la famosa técnica Pomodoro, aquí te comparto los cambios que hicieron que mis días pasaran de ser un caos a estar bajo control. ¡Verás que con pequeños ajustes los resultados llegan solos!</p>
+                </article>
+                <br>
+                <article>
+                    <h3 class="entrada">¿Por qué es importante hidratarse bien durante el día?</h3>
+                    <p class="entrada">A veces olvidamos lo básico: beber suficiente agua. Aunque suene a consejo de mamá, mantenerse hidratado es el pilar fundamental para tener energía, mejorar la concentración y hasta para que nuestra piel luzca mejor. Te cuento cómo he logrado crear el hábito de llevar mi botella de agua a todos lados y cómo mi cuerpo ha reaccionado positivamente después de solo dos semanas. ¡Es un cambio que vale la pena probar!.</p>
+                </article>
+                <br>
+                <article>
+                    <h3 class="entrada">Mi experiencia probando nuevas recetas saludables en casa...</h3>
+                    <p class="entrada">Cocinar no tiene por qué ser una tarea tediosa ni algo que nos quite horas en la cocina. En los últimos meses, me propuse experimentar con recetas rápidas, ricas y equilibradas, y la verdad es que me sorprendió lo sencillo que es comer bien sin complicaciones. En esta entrada, te enseño mis tres recetas favoritas de la semana: fáciles de preparar, con ingredientes que seguro ya tienes en tu refrigerador y perfectas para un almuerzo rápido.</p>
+                </article>
+
+            </div>
+        </div>
+    <div class="item4">
+        <h4>Siguenos en nuestras redes sociales:</h4>
+            <li>Facebook: Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae, assumenda.</li>
+            <li>Instagram: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, inventore?</li>
+            <li>Whatsapp: Lorem ipsum dolor sit amet, consectetur adipisicing elit. Labore, atque?</li>
+        
+    </div>
+    </div>
+</body>
+</html>
