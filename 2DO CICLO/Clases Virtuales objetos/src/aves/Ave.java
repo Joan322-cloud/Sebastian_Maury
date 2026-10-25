@@ -1,4 +1,0 @@
-package aves;
-
-public class Ave {
-}
